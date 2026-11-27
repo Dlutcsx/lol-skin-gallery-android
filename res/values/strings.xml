@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">皮肤图鉴</string>
+    <string name="no_browser">未找到可以打开链接的浏览器。</string>
+    <string name="no_picker">未找到系统文件选择器。</string>
+    <style name="GalleryTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F3F8FC</item>
+        <item name="android:colorAccent">#216DA3</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

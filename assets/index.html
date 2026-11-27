@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src https://game.gtimg.cn https://raw.communitydragon.org; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>皮肤图鉴</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="vendor/xlsx.full.min.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="gallery.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到皮肤列表</a>
+  <aside class="sidebar" aria-label="图鉴导航">
+    <div class="brand"><span class="crest" aria-hidden="true">✦</span><strong>皮肤图鉴</strong></div>
+    <nav id="groups" aria-label="Excel 列"></nav>
+  </aside>
+  <main id="main">
+    <header class="toolbar">
+      <div class="workbook">
+        <span class="file-icon" aria-hidden="true">▤</span>
+        <div class="workbook-details">
+          <strong id="file-name">尚未选择 Excel</strong>
+          <span id="file-kind"></span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="author-link" href="https://space.bilibili.com/2008664369" rel="noopener">B站：<strong>终不似</strong></a>
+        <a class="catalog-link" href="https://github.com/Dlutcsx/lol-skin-gallery-android/releases/latest" rel="noopener">更新</a>
+        <button id="import" type="button">选择 Excel</button>
+        <input id="file" type="file" accept=".xlsx,.xls,.xlsm,.xlsb,.csv" hidden>
+      </div>
+    </header>
+    <p id="notice" role="alert" hidden></p>
+    <section class="gallery" aria-labelledby="heading">
+      <div class="section-head">
+        <h1 id="heading">皮肤图鉴</h1>
+        <p id="summary" aria-live="polite"></p>
+      </div>
+      <div class="filter-panel">
+        <div class="filters" role="group" aria-label="皮肤筛选、排序与分组">
+          <div>
+            <label class="filter-label" for="search">搜索</label>
+            <div class="search">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input type="search" id="search" disabled placeholder="搜索皮肤、英雄或标签…" aria-label="搜索皮肤名称、英雄或标签">
+            </div>
+          </div>
+          <div>
+            <label class="filter-label" for="champion">① 英雄筛选</label>
+            <div class="filter-select">
+              <select id="champion" disabled><option value="">全部英雄</option></select>
+            </div>
+          </div>
+          <div>
+            <label class="filter-label" for="quality">② 品质筛选</label>
+            <div class="filter-select">
+              <select id="quality" disabled><option value="">全部品质</option></select>
+            </div>
+          </div>
+          <div>
+            <label class="filter-label" for="sort">③ 排序方式</label>
+            <div class="filter-select">
+              <select id="sort" disabled><option value="excel">Excel 原始顺序</option></select>
+            </div>
+          </div>
+          <div>
+            <label class="filter-label" for="grouping">④ 分组方式</label>
+            <div class="filter-select">
+              <select id="grouping" disabled>
+                <option value="">默认（不分组）</option>
+                <option value="champion">按英雄</option>
+                <option value="quality">按品质</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul id="cards" class="cards"></ul>
+      <p id="empty" class="empty">选择 Excel 后，左侧会显示表格里的分类。</p>
+      <div id="load-trigger" aria-hidden="true" hidden></div>
+    </section>
+  </main>
+</body>
+</html>
