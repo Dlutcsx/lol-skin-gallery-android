@@ -33,6 +33,7 @@ public final class GalleryActivity extends Activity {
     private static final String HOME = "https://" + ASSET_HOST + "/index.html";
     private static final String RELEASE = "https://github.com/Dlutcsx/lol-skin-gallery-android/releases/latest";
     private static final String AUTHOR = "https://space.bilibili.com/2008664369";
+    private static final Uri AUTHOR_IN_APP = Uri.parse("bilibili://space/2008664369");
     private static final int PICK_WORKBOOK = 1;
     private static final int BACKGROUND = Color.rgb(243, 248, 252);
     private static final Map<String, String> ASSETS = new HashMap<>();
@@ -142,13 +143,28 @@ public final class GalleryActivity extends Activity {
             if (HOME.equals(uri.buildUpon().fragment(null).build().toString())) return false;
             String link = uri.toString();
             if (request.hasGesture() && (RELEASE.equals(link) || AUTHOR.equals(link))) {
-                try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE));
-                } catch (ActivityNotFoundException error) {
-                    Toast.makeText(GalleryActivity.this, R.string.no_browser, Toast.LENGTH_SHORT).show();
-                }
+                openExternalLink(uri);
             }
             return true;
+        }
+    }
+
+    private void openExternalLink(Uri uri) {
+        if (AUTHOR.equals(uri.toString()) && tryOpen(new Intent(Intent.ACTION_VIEW, AUTHOR_IN_APP)
+                .setPackage("tv.danmaku.bili"))) {
+            return;
+        }
+        if (!tryOpen(new Intent(Intent.ACTION_VIEW, uri))) {
+            Toast.makeText(this, R.string.no_browser, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private boolean tryOpen(Intent intent) {
+        try {
+            startActivity(intent.addCategory(Intent.CATEGORY_BROWSABLE));
+            return true;
+        } catch (ActivityNotFoundException error) {
+            return false;
         }
     }
 
