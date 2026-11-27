@@ -8,8 +8,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 
-$versionName = '1.0.0'
-$versionCode = 1
+$versionName = '1.0.1'
+$versionCode = 2
 $minSdk = 26
 $targetSdk = 35
 if (-not $env:SKIN_GALLERY_SIGNING_PASSWORD) {
@@ -47,7 +47,7 @@ try {
         'link', '-I', $AndroidJar, '--manifest', 'AndroidManifest.xml', '--java', 'generated',
         '--min-sdk-version', $minSdk, '--target-sdk-version', $targetSdk,
         '--version-code', $versionCode, '--version-name', $versionName,
-        '-A', 'assets', '-o', 'unsigned.apk', 'resources.zip'
+        '-o', 'unsigned.apk', 'resources.zip'
     )
     $sources = @(Get-ChildItem -LiteralPath 'src','generated' -Recurse -Filter '*.java' -File |
         ForEach-Object { [IO.Path]::GetRelativePath($stage, $_.FullName) })
@@ -61,6 +61,12 @@ try {
     try {
         $null = [IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
             $apk, (Join-Path $stage 'dex/classes.dex'), 'classes.dex', 'Optimal')
+        $assetRoot = Join-Path $stage 'assets'
+        foreach ($file in Get-ChildItem -LiteralPath $assetRoot -Recurse -File) {
+            $relative = [IO.Path]::GetRelativePath($assetRoot, $file.FullName).Replace('\', '/')
+            $null = [IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+                $apk, $file.FullName, "assets/$relative", 'Optimal')
+        }
     } finally {
         $apk.Dispose()
     }
