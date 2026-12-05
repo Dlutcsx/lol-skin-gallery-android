@@ -14,13 +14,19 @@ globalThis.SkinGallery = (() => {
   }
 
   function readWorkbook(fileName, bytes) {
-    const workbook = XLSX.read(bytes, { type: "array", sheets: 0, cellFormula: false, cellHTML: false, cellNF: true });
+    const workbook = XLSX.read(bytes, { type: "array", cellFormula: false, cellHTML: false, cellNF: true });
     const dateOptions = { date1904: workbook.Workbook?.WBProps?.date1904 };
-    const [name] = workbook.SheetNames;
-    const firstSheet = workbook.Sheets?.[name] ?? {};
+    const sheets = workbook.SheetNames.map((name) => ({
+      name,
+      columns: readColumns(workbook.Sheets?.[name] ?? {}, dateOptions),
+    }));
+    return { fileName, sheets };
+  }
+
+  function readColumns(sheet, dateOptions) {
     const columns = new Map();
     const values = [];
-    for (const [address, cell] of Object.entries(firstSheet)) {
+    for (const [address, cell] of Object.entries(sheet)) {
       if (!/^[A-Z]+[1-9]\d*$/.test(address) || cell.t === "e") continue;
       const value = String(cell.w ?? cell.v ?? "").trim();
       if (!value) continue;
@@ -39,7 +45,7 @@ globalThis.SkinGallery = (() => {
       const text = isExcelDate ? XLSX.SSF.format("yyyy-mm-dd hh:mm:ss", cell.v, dateOptions) : value;
       columns.get(column)?.entries.push({ row, value: text });
     }
-    return { fileName, sheets: [{ name, columns: orderedColumns }] };
+    return orderedColumns;
   }
 
   const artworkBase = "https://game.gtimg.cn/images/lol/act/img/";

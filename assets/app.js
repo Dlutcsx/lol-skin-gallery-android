@@ -56,13 +56,31 @@
     notice.hidden = !message;
   }
 
+  const sheetSelect = make("select");
+  const sheetPicker = make("div", "sheet-picker");
+  sheetSelect.id = "worksheet";
+  sheetPicker.hidden = true;
+  const sheetLabel = make("label", "", "工作表");
+  sheetLabel.htmlFor = sheetSelect.id;
+  sheetPicker.append(sheetLabel, sheetSelect);
+  el("file-kind").after(sheetPicker);
+  let sheets = [];
+
   function showBook(book) {
     el("file-name").textContent = book.fileName;
     el("file-name").title = book.fileName;
     el("file-kind").textContent = "本地工作簿";
+    sheets = book.sheets;
+    sheetSelect.replaceChildren(...sheets.map(({ name }, index) => new Option(name, String(index))));
+    sheetPicker.hidden = sheets.length < 2;
+    sheetSelect.value = "0";
+    showSheet(sheets[0]);
+  }
+
+  function showSheet(sheet) {
     sortByColumn.clear();
     groupingByColumn.clear();
-    const columns = SkinGallery.displayColumns(book.sheets[0]);
+    const columns = SkinGallery.displayColumns(sheet);
     groupNav.replaceChildren();
     for (const column of columns) {
       const button = make("button", "group");
@@ -292,6 +310,13 @@
   }
 
   el("import").addEventListener("click", () => fileInput.click());
+  sheetSelect.addEventListener("change", () => {
+    const sheet = sheets[Number(sheetSelect.value)];
+    if (!sheet) return;
+    setNotice();
+    showSheet(sheet);
+    window.scrollTo(0, 0);
+  });
   search.addEventListener("input", () => render(true));
   championSelect.addEventListener("change", () => render(true));
   qualitySelect.addEventListener("change", () => render(true));
@@ -317,8 +342,8 @@
       const bytes = await file.arrayBuffer();
       if (attempt !== importAttempt) return;
       const book = SkinGallery.readWorkbook(file.name, new Uint8Array(bytes));
-      if (!book.sheets[0].columns.length) {
-        setNotice("第一张工作表的第一行没有列标题。请把分类名称放在第一行。");
+      if (!book.sheets.length) {
+        setNotice("此工作簿没有可读取的工作表。");
         return;
       }
       showBook(book);

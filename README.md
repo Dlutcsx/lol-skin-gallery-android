@@ -8,7 +8,7 @@
 2. 打开「皮肤图鉴」，点「选择 Excel」。支持 .xlsx、.xls、.xlsm、.xlsb 和 .csv。
 3. 右上角「更新」会在浏览器里打开最新发布页。下载后覆盖安装即可。
 
-适用于 Android 8.0 或更高版本及近期的 Android System WebView。应用读取 Excel 的第一张表，首行为分类名称。Excel 由应用内网页在手机本地解析。皮肤资料随 APK 提供，加载原画和徽标需要联网。
+适用于 Android 8.0 或更高版本及近期的 Android System WebView。应用默认打开第一张工作表，可用文件名下方的「工作表」下拉框切换。每张表的首行为分类名称。Excel 由应用内网页在手机本地解析。皮肤资料随 APK 提供，加载原画和徽标需要联网。
 
 作者：[B站：**终不似**](https://space.bilibili.com/2008664369)
 

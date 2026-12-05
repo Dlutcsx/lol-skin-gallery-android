@@ -136,6 +136,8 @@ main { min-width: 0; }
 .workbook-details { min-width: 0; display: grid; gap: 2px; }
 .workbook-details strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 650; }
 .workbook-details span { color: var(--muted); font-size: 12px; }
+.sheet-picker { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.sheet-picker select { min-width: 0; max-width: 22ch; padding: 2px 5px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); background: var(--paper); text-overflow: ellipsis; }
 .actions { display: flex; flex: 0 0 auto; align-items: center; gap: 11px; }
 .actions button {
   border-radius: 8px;
