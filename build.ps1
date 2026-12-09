@@ -8,8 +8,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 
-$versionName = '1.0.3'
-$versionCode = 4
+$versionName = '1.0.4'
+$versionCode = 5
 $minSdk = 26
 $targetSdk = 35
 if (-not $env:SKIN_GALLERY_SIGNING_PASSWORD) {
